@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #ffffff;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Soft cinematic fade-in for the romantic closing message */
+@keyframes messageReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-message-reveal {
+  animation: messageReveal 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle glass controls matching pure black gallery aesthetic */
+.glass-pill {
+  background: rgba(12, 12, 16, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+}
+
+.glass-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 210, 228, 0.35);
+}
+
+.glass-pill:active {
+  transform: scale(0.96);
+}
+
+/* Developer mode code scrollbar */
+.dev-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.dev-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dev-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 180, 210, 0.2);
+  border-radius: 99px;
+}
+
+/* Slow vertical auto-scroll effect inside Developer Mode */
+@keyframes codeDrift {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-code-drift {
+  animation: codeDrift 48s linear infinite;
+}
+
+.animate-code-drift:hover {
+  animation-play-state: paused;
+}
