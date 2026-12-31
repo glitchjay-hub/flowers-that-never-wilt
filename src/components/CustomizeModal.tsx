@@ -54,13 +54,13 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
             <h2 className="font-serif text-2xl font-light tracking-wide text-white">
               Make it yours
             </h2>
-            <p className="mt-0.5 text-xs text-white/45">
+            <p className="mt-0.5 text-xs text-white/70">
               Personalize this bouquet and share a link that never wilts.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-full p-2 text-white/50 transition hover:bg-white/10 hover:text-white"
+            className="rounded-full p-2 text-white/75 transition hover:bg-white/15 hover:text-white"
             aria-label="Close customization modal"
           >
             <X className="h-4 w-4" />
@@ -72,7 +72,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
           {/* Recipient & Sender */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1.5 block text-[10px] tracking-[0.18em] text-white/50 uppercase">
+              <span className="mb-1.5 block text-[10px] tracking-[0.18em] text-white/75 uppercase">
                 For (Recipient)
               </span>
               <input
@@ -81,11 +81,11 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
                 value={config.recipient}
                 onChange={(e) => onChange({ ...config, recipient: e.target.value })}
                 placeholder="e.g. Elena"
-                className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/25 outline-none transition focus:border-pink-300/50 focus:bg-white/[0.06]"
+                className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm text-white placeholder-white/45 outline-none transition focus:border-pink-300/50 focus:bg-white/[0.06]"
               />
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-[10px] tracking-[0.18em] text-white/50 uppercase">
+              <span className="mb-1.5 block text-[10px] tracking-[0.18em] text-white/75 uppercase">
                 From (Sender)
               </span>
               <input
@@ -94,7 +94,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
                 value={config.sender}
                 onChange={(e) => onChange({ ...config, sender: e.target.value })}
                 placeholder="e.g. Julian"
-                className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/25 outline-none transition focus:border-pink-300/50 focus:bg-white/[0.06]"
+                className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm text-white placeholder-white/45 outline-none transition focus:border-pink-300/50 focus:bg-white/[0.06]"
               />
             </label>
           </div>
@@ -102,10 +102,10 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
           {/* Personal Message */}
           <label className="block">
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-[10px] tracking-[0.18em] text-white/50 uppercase">
+              <span className="text-[10px] tracking-[0.18em] text-white/75 uppercase">
                 Personal Message
               </span>
-              <span className="font-mono text-[10px] text-white/30">
+              <span className="font-mono text-[10px] text-white/55">
                 {config.message.length}/220
               </span>
             </div>
@@ -115,13 +115,13 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
               value={config.message}
               onChange={(e) => onChange({ ...config, message: e.target.value })}
               placeholder="Flowers for you, that will never wilt."
-              className="w-full resize-none rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder-white/25 outline-none transition focus:border-pink-300/50 focus:bg-white/[0.06]"
+              className="w-full resize-none rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm text-white placeholder-white/45 outline-none transition focus:border-pink-300/50 focus:bg-white/[0.06]"
             />
           </label>
 
           {/* Flower Colours */}
           <div>
-            <span className="mb-2 block text-[10px] tracking-[0.18em] text-white/50 uppercase">
+            <span className="mb-2 block text-[10px] tracking-[0.18em] text-white/75 uppercase">
               Flower Palette
             </span>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -136,7 +136,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
                     className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-xs transition ${
                       active
                         ? 'border-pink-300/60 bg-pink-300/10 text-white'
-                        : 'border-white/10 bg-white/[0.03] text-white/65 hover:border-white/25 hover:text-white'
+                        : 'border-white/15 bg-white/[0.04] text-white/80 hover:border-white/35 hover:text-white'
                     }`}
                   >
                     <span className="flex -space-x-1 shrink-0">
@@ -157,7 +157,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
 
           {/* Bouquet Type */}
           <div>
-            <span className="mb-2 block text-[10px] tracking-[0.18em] text-white/50 uppercase">
+            <span className="mb-2 block text-[10px] tracking-[0.18em] text-white/75 uppercase">
               Bouquet Arrangement
             </span>
             <div className="grid grid-cols-2 gap-2">
@@ -174,10 +174,10 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
                         : 'border-white/10 bg-white/[0.03] hover:border-white/25'
                     }`}
                   >
-                    <div className={`text-xs font-medium ${active ? 'text-white' : 'text-white/80'}`}>
+                    <div className={`text-xs font-medium ${active ? 'text-white' : 'text-white/90'}`}>
                       {bt.label}
                     </div>
-                    <div className="mt-0.5 text-[10.5px] text-white/40">{bt.description}</div>
+                    <div className="mt-0.5 text-[10.5px] text-white/65">{bt.description}</div>
                   </button>
                 );
               })}
@@ -186,7 +186,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
 
           {/* Music */}
           <div>
-            <span className="mb-2 block text-[10px] tracking-[0.18em] text-white/50 uppercase">
+            <span className="mb-2 block text-[10px] tracking-[0.18em] text-white/75 uppercase">
               Ambient Music
             </span>
             <div className="grid grid-cols-4 gap-2">
@@ -200,7 +200,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
                     className={`rounded-xl border px-2 py-2 text-center text-xs transition ${
                       active
                         ? 'border-pink-300/60 bg-pink-300/10 text-white'
-                        : 'border-white/10 bg-white/[0.03] text-white/60 hover:border-white/25 hover:text-white'
+                        : 'border-white/15 bg-white/[0.04] text-white/80 hover:border-white/35 hover:text-white'
                     }`}
                   >
                     {opt.label}
@@ -212,7 +212,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
 
           {/* Share Link Output */}
           <div className="rounded-2xl border border-white/10 bg-black/60 p-3.5">
-            <div className="mb-2 flex items-center gap-1.5 text-[10px] tracking-[0.18em] text-white/50 uppercase">
+            <div className="mb-2 flex items-center gap-1.5 text-[10px] tracking-[0.18em] text-white/75 uppercase">
               <Link2 className="h-3 w-3" />
               Shareable Gift Link
             </div>
@@ -222,7 +222,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
                 readOnly
                 value={shareUrl}
                 onFocus={(e) => e.currentTarget.select()}
-                className="min-w-0 flex-1 truncate rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-[11px] text-white/70 outline-none"
+                className="min-w-0 flex-1 truncate rounded-lg border border-white/15 bg-white/[0.06] px-3 py-2 font-mono text-[11px] text-white/90 outline-none"
               />
               <button
                 type="button"
@@ -241,7 +241,7 @@ export function CustomizeModal({ config, onChange, onPreview, onClose }: Customi
           <button
             type="button"
             onClick={onClose}
-            className="text-xs text-white/55 transition hover:text-white"
+            className="text-xs text-white/80 transition hover:text-white"
           >
             Done
           </button>

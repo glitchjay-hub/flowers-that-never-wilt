@@ -11,7 +11,7 @@ interface DeveloperPanelProps {
 function renderHighlightedLine(line: string) {
   if (!line.trim()) return <span>&nbsp;</span>;
   if (line.trimStart().startsWith('//')) {
-    return <span className="text-emerald-300/60 italic">{line}</span>;
+    return <span className="text-emerald-300/90 italic">{line}</span>;
   }
 
   // Lightweight regex syntax highlighter (keywords, GLSL types, strings, numbers)
@@ -51,13 +51,13 @@ function renderHighlightedLine(line: string) {
     }
     if (/^[(){}\[\],;:+*/=<>.-]+$/.test(part)) {
       return (
-        <span key={idx} className="text-white/45">
+        <span key={idx} className="text-white/70">
           {part}
         </span>
       );
     }
     return (
-      <span key={idx} className="text-white/85">
+      <span key={idx} className="text-white">
         {part}
       </span>
     );
@@ -70,20 +70,20 @@ export function DeveloperPanel({ telemetry, onClose }: DeveloperPanelProps) {
 
   return (
     <aside
-      className="fixed bottom-4 left-4 right-4 z-30 flex max-h-[38vh] flex-col overflow-hidden rounded-2xl border border-pink-200/15 bg-black/78 font-mono text-[11px] shadow-2xl backdrop-blur-xl md:bottom-auto md:left-auto md:right-5 md:top-16 md:max-h-[calc(100vh-8rem)] md:w-[390px]"
+      className="fixed bottom-4 left-4 right-4 z-30 flex max-h-[38vh] flex-col overflow-hidden rounded-2xl border border-pink-200/30 bg-black/90 font-mono text-[11px] shadow-2xl backdrop-blur-xl md:bottom-auto md:left-auto md:right-5 md:top-16 md:max-h-[calc(100vh-8rem)] md:w-[390px]"
       aria-label="Developer Mode"
     >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-white/15 px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_8px_#f472b6]" />
-          <span className="text-[10px] tracking-[0.2em] text-white/80 uppercase">
+          <span className="text-[10px] font-medium tracking-[0.2em] text-white uppercase">
             Live Shader & Geometry
           </span>
         </div>
         <button
           onClick={onClose}
-          className="rounded-md p-1 text-white/50 transition hover:bg-white/10 hover:text-white"
+          className="rounded-md p-1 text-white/75 transition hover:bg-white/15 hover:text-white"
           aria-label="Close Developer Mode"
         >
           <X className="h-3.5 w-3.5" />
@@ -91,15 +91,15 @@ export function DeveloperPanel({ telemetry, onClose }: DeveloperPanelProps) {
       </div>
 
       {/* Telemetry Metrics */}
-      <div className="grid grid-cols-3 gap-2 border-b border-white/10 bg-white/[0.02] px-4 py-2.5">
+      <div className="grid grid-cols-3 gap-2 border-b border-white/15 bg-white/[0.03] px-4 py-2.5">
         <div>
-          <div className="text-[9px] tracking-widest text-white/40 uppercase">Particles</div>
+          <div className="text-[9px] tracking-widest text-white/60 uppercase">Particles</div>
           <div className="mt-0.5 text-xs font-medium text-pink-200 tabular-nums">
             {telemetry.particleCount.toLocaleString()}
           </div>
         </div>
         <div>
-          <div className="text-[9px] tracking-widest text-white/40 uppercase">FPS</div>
+          <div className="text-[9px] tracking-widest text-white/60 uppercase">FPS</div>
           <div
             className={`mt-0.5 text-xs font-medium tabular-nums ${
               telemetry.fps >= 50 ? 'text-emerald-300' : telemetry.fps >= 35 ? 'text-amber-300' : 'text-rose-400'
@@ -109,7 +109,7 @@ export function DeveloperPanel({ telemetry, onClose }: DeveloperPanelProps) {
           </div>
         </div>
         <div>
-          <div className="text-[9px] tracking-widest text-white/40 uppercase">Mode</div>
+          <div className="text-[9px] tracking-widest text-white/60 uppercase">Mode</div>
           <div className="mt-0.5 text-xs font-medium text-sky-200 uppercase">
             {telemetry.renderMode}
           </div>
@@ -117,10 +117,10 @@ export function DeveloperPanel({ telemetry, onClose }: DeveloperPanelProps) {
       </div>
 
       {/* Timeline Progress */}
-      <div className="border-b border-white/10 px-4 py-2">
-        <div className="flex items-center justify-between text-[10px] text-white/55">
+      <div className="border-b border-white/15 px-4 py-2">
+        <div className="flex items-center justify-between text-[10px] text-white/80">
           <span className="truncate pr-2">{telemetry.phase}</span>
-          <span className="tabular-nums text-white/75">
+          <span className="tabular-nums text-white">
             {telemetry.elapsedSeconds.toFixed(1)}s / {FORMATION_DURATION.toFixed(1)}s ({pct}%)
           </span>
         </div>
@@ -139,7 +139,7 @@ export function DeveloperPanel({ telemetry, onClose }: DeveloperPanelProps) {
             const lineNum = (idx % LIVE_CODE_LINES.length) + 1;
             return (
               <div key={idx} className="flex leading-[1.6] hover:bg-white/[0.04]">
-                <span className="w-8 shrink-0 select-none pr-3 text-right text-[10px] text-white/25 tabular-nums">
+                <span className="w-8 shrink-0 select-none pr-3 text-right text-[10px] text-white/45 tabular-nums">
                   {lineNum}
                 </span>
                 <code className="whitespace-pre text-[10.5px]">{renderHighlightedLine(line)}</code>

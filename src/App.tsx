@@ -204,13 +204,13 @@ export default function App() {
 
       {/* Top minimal utility controls */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between p-4 sm:p-5">
-        {/* Whisper-light corner mark */}
-        <div className="pointer-events-none select-none opacity-65 transition-opacity duration-700 hover:opacity-100">
-          <div className="font-mono text-[10px] tracking-[0.26em] text-pink-100/75 uppercase">
+        {/* High-contrast corner mark */}
+        <div className="glass-pill pointer-events-none select-none rounded-full px-3 py-1.5">
+          <div className="font-mono text-[10px] font-medium tracking-[0.26em] text-pink-100 uppercase">
             {renderMode === 'ascii' ? 'ASCII · Bouquet' : 'Particle · Bouquet'}
           </div>
           {devMode && (
-            <div className="mt-1 font-mono text-[9.5px] text-white/40 tabular-nums">
+            <div className="mt-0.5 font-mono text-[9.5px] text-white/75 tabular-nums">
               {telemetry.particleCount.toLocaleString()} pts · {telemetry.fps} fps
             </div>
           )}
@@ -221,7 +221,7 @@ export default function App() {
           <button
             onClick={handleToggleAudio}
             className={`glass-pill flex h-8 w-8 items-center justify-center rounded-full ${
-              audioOn ? 'text-pink-200 border-pink-200/35' : 'text-white/60'
+              audioOn ? 'text-pink-200 border-pink-200/45' : 'text-white/85 hover:text-white'
             }`}
             title={audioOn ? 'Mute ambient music' : 'Play ambient music'}
             aria-label={audioOn ? 'Mute ambient music' : 'Play ambient music'}
@@ -231,7 +231,7 @@ export default function App() {
 
           <button
             onClick={handleToggleMode}
-            className="glass-pill flex h-8 items-center gap-1.5 rounded-full px-3 font-mono text-[10px] tracking-wider text-white/80 uppercase"
+            className="glass-pill flex h-8 items-center gap-1.5 rounded-full px-3 font-mono text-[10px] font-medium tracking-wider text-white uppercase"
             title="Switch between ASCII and Particle rendering"
           >
             {renderMode === 'ascii' ? (
@@ -249,7 +249,7 @@ export default function App() {
 
           <button
             onClick={handleReplay}
-            className="glass-pill flex h-8 w-8 items-center justify-center rounded-full text-white/65 hover:text-white"
+            className="glass-pill flex h-8 w-8 items-center justify-center rounded-full text-white/85 hover:text-white"
             title="Replay formation animation"
             aria-label="Replay formation animation"
           >
@@ -259,7 +259,7 @@ export default function App() {
           <button
             onClick={() => setDevMode((v) => !v)}
             className={`glass-pill flex h-8 w-8 items-center justify-center rounded-full ${
-              devMode ? 'text-pink-200 border-pink-200/40 bg-pink-200/10' : 'text-white/60 hover:text-white'
+              devMode ? 'text-pink-200 border-pink-200/50 bg-pink-200/15' : 'text-white/85 hover:text-white'
             }`}
             title="Toggle Developer Mode"
             aria-label="Toggle Developer Mode"
@@ -269,7 +269,7 @@ export default function App() {
 
           <button
             onClick={handleToggleFullscreen}
-            className="glass-pill hidden h-8 w-8 items-center justify-center rounded-full text-white/60 hover:text-white sm:flex"
+            className="glass-pill hidden h-8 w-8 items-center justify-center rounded-full text-white/85 hover:text-white sm:flex"
             title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
           >
@@ -278,24 +278,35 @@ export default function App() {
         </div>
       </header>
 
+      {/* Bottom dark gradient scrim for crisp message legibility over bright petals */}
+      {showMessage && (
+        <div
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-[5] h-56"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%)',
+          }}
+        />
+      )}
+
       {/* Romantic Closing Message Fade-In */}
       {showMessage && (
         <section
-          className={`pointer-events-none fixed inset-x-0 bottom-16 z-10 flex flex-col items-center px-6 text-center transition-all duration-700 sm:bottom-20 ${
+          className={`pointer-events-none fixed inset-x-0 bottom-16 z-10 flex flex-col items-center px-5 text-center transition-all duration-700 sm:bottom-20 ${
             devMode ? 'md:pr-[410px]' : ''
           }`}
         >
-          <div className="animate-message-reveal max-w-xl">
+          <div className="animate-message-reveal max-w-xl rounded-2xl border border-pink-200/25 bg-black/65 px-6 py-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-md">
             {config.recipient.trim() && (
-              <p className="mb-1.5 font-mono text-[10px] tracking-[0.32em] text-pink-200/75 uppercase">
+              <p className="mb-1.5 font-mono text-[11px] font-medium tracking-[0.28em] text-pink-200 uppercase">
                 For {config.recipient.trim()}
               </p>
             )}
-            <h1 className="font-serif text-[26px] font-light italic leading-snug tracking-wide text-white/95 drop-shadow-[0_0_24px_rgba(255,160,200,0.45)] sm:text-[34px]">
+            <h1 className="font-serif text-[25px] font-normal italic leading-snug tracking-wide text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.95),0_0_22px_rgba(255,140,190,0.5)] sm:text-[33px]">
               “{displayMessage}”
             </h1>
             {config.sender.trim() && (
-              <p className="mt-2 font-serif text-base font-light tracking-wider text-pink-100/70">
+              <p className="mt-2 font-serif text-base font-normal tracking-wider text-pink-100 [text-shadow:0_1px_10px_rgba(0,0,0,0.9)]">
                 — {config.sender.trim()}
               </p>
             )}
@@ -310,7 +321,7 @@ export default function App() {
             devMode ? 'hidden md:flex md:pr-[410px]' : ''
           }`}
         >
-          <p className="font-mono text-[9.5px] tracking-[0.2em] text-white/35 uppercase">
+          <p className="rounded-full border border-white/15 bg-black/75 px-3.5 py-1 font-mono text-[9.5px] tracking-[0.18em] text-white/85 uppercase backdrop-blur-sm">
             Drag to rotate · Scroll to zoom · Tap flower · Double-tap to bloom
           </p>
         </div>
@@ -321,7 +332,7 @@ export default function App() {
         {showMessage && !devMode && (
           <button
             onClick={handleBloom}
-            className="glass-pill pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full text-pink-200/80 hover:text-pink-100"
+            className="glass-pill pointer-events-auto flex h-9 w-9 items-center justify-center rounded-full text-pink-200 hover:text-white"
             title="Bloom pulse"
             aria-label="Trigger bloom pulse"
           >
@@ -330,7 +341,7 @@ export default function App() {
         )}
         <button
           onClick={() => setCustomizeOpen(true)}
-          className="glass-pill pointer-events-auto flex h-9 items-center gap-2 rounded-full px-4 text-xs font-light tracking-wider text-white/90 hover:text-white"
+          className="glass-pill pointer-events-auto flex h-9 items-center gap-2 rounded-full px-4 text-xs font-medium tracking-wider text-white hover:text-pink-100"
         >
           <Heart className="h-3.5 w-3.5 text-pink-300" />
           <span>Make it yours</span>
